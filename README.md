@@ -38,7 +38,7 @@ Don't use this app to make driving or safety decisions.
 - **Each source gets its own player**: freeway video is MJPEG (a stream of JPEG pictures) that shows only a black box in an image tag. The app puts it in an embedded frame, tries other cameras as images first, and [switches to a frame after 6 seconds](src/components/CctvStreamView.tsx) if nothing loads.
 - **A wall without 12 live streams**: each tile [asks for a new still picture every 10 seconds](src/components/CameraTile.tsx). It adds the time to the address so the browser doesn't reuse the old one. Live video starts when you enlarge a tile.
 - **Say why a camera fails**: some addresses can't work in a web page, such as private network addresses. The app [checks the address first](src/components/CctvStreamView.tsx) and shows the reason instead of an empty box.
-- **Follow a road without mileage data**: the app takes cameras with the same road name and direction. It [sorts them north to south or east to west](src/lib/cctv.ts), whichever span is longer, and takes up to 12 around your pick. Winding roads can come out in the wrong order.
+- **Follow a road without mileage data**: the app takes cameras with the same road name and direction. It [sorts them by latitude or longitude](src/lib/cctv.ts), whichever covers more distance, and takes up to 12 around your pick. Winding roads can come out in the wrong order.
 - **A night map from a standard one**: the app [repaints the layers of Mapbox's dark map](src/map/useCctvMap.ts) in code, so main roads glow amber.
 
 ## Run it on your computer
